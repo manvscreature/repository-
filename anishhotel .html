@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--card:#17171b;--line:#2a2a31;--text:#f3efe6;--mute:#9a968c;--gold:#f5a623;--gold2:#ffcf70;--red:#ff6b5e;--green:#4cc38a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;padding-bottom:90px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif}
+header{padding:calc(18px + env(safe-area-inset-top,0px)) 18px 14px;display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:auto}
+.brand{font-size:24px;color:var(--gold);font-family:'Playfair Display',Georgia,serif;font-weight:700}
+.tag{font-size:12px;color:var(--mute)}
+.hero{max-width:1180px;margin:0 auto;padding:6px 18px 18px}
+.hero small{color:var(--gold);letter-spacing:.12em;font-size:12px}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:6px 0}
+.hero p{color:var(--mute);max-width:520px}
+nav{position:sticky;top:0;z-index:20;background:rgba(13,13,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.pills{max-width:1180px;margin:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 16px;border-radius:99px;font:500 14px Inter,sans-serif;cursor:pointer}
+.pill.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.wrap{max-width:1180px;margin:auto;padding:0 18px;display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:900px){.wrap{grid-template-columns:1fr 360px}}
+section h2{font-size:24px;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:110px;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#2a2013,#16161a)}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font:600 16px Inter,sans-serif}
+.info p{color:var(--mute);font-size:13px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{color:var(--gold2);font-weight:600}
+.veg{display:inline-block;width:10px;height:10px;border-radius:2px;border:1.5px solid var(--green);margin-right:6px;position:relative;top:1px}
+.veg.nv{border-color:var(--red)}
+.btn{background:var(--gold);color:#111;border:0;border-radius:10px;padding:8px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.step{display:inline-flex;align-items:center;gap:10px;background:#0d0d0f;border:1px solid var(--gold);border-radius:10px;padding:3px 6px}
+.step button{background:none;border:0;color:var(--gold);font-size:20px;width:28px;height:28px;cursor:pointer}
+.step b{min-width:16px;text-align:center}
+aside{align-self:start}
+@media(min-width:900px){aside{position:sticky;top:70px}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.panel h2{margin:0 0 10px;font-size:22px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}
+.line .q{color:var(--mute)}
+.sum{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.sum .line{padding:3px 0;color:var(--mute)}
+.sum .tot{color:var(--text);font-weight:600;font-size:17px}
+.empty{color:var(--mute);text-align:center;padding:18px 0}
+label{display:block;font-size:12px;color:var(--mute);margin:12px 0 4px}
+input,textarea{width:100%;background:#0d0d0f;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:16px Inter,sans-serif}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.bad{border-color:var(--red)!important}
+.seg{display:flex;gap:6px;margin-top:14px;background:#0d0d0f;border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;background:none;border:0;color:var(--mute);padding:9px 6px;border-radius:9px;font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--gold);color:#111}
+.err{color:var(--red);font-size:12px;margin-top:4px;min-height:0}
+.place{width:100%;margin-top:16px;padding:14px;font-size:16px;background:#25d366;color:#06240f}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--gold);color:#111;border:0;border-radius:14px;padding:14px 18px;display:none;justify-content:space-between;font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.bar.show{display:flex}
+@media(min-width:900px){.bar{display:none!important}}
+@media(max-width:899px){
+ aside{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+ aside.open{display:flex}
+ aside .panel{width:100%;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+}
+.close{display:none;float:right;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer}
+@media(max-width:899px){.close{display:block}}
+.ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);display:none;place-items:center;padding:20px}
+.ov.show{display:grid}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:380px;width:100%;text-align:center}
+.box h3{font-size:20px;margin-bottom:8px}
+.box p{color:var(--mute);font-size:14px;margin-bottom:14px}
+.box .btn{width:100%;margin-top:8px;padding:12px}
+.spin{width:38px;height:38px;border:4px solid var(--line);border-top-color:var(--gold);border-radius:50%;margin:0 auto 12px;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:80;background:var(--red);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;display:none}
+.toast.show{display:block}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:30px 18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div><div class="brand" id="brandName">My Restaurant</div><div class="tag">Order online · pay on delivery</div></div>
+</header>
+<div class="hero">
+  <small>EXPERIENCE THE BEST</small>
+  <h1>Fresh, hot &amp; delivered to your door</h1>
+  <p>Pick your dishes, enter your details and send your order to us on WhatsApp.</p>
+</div>
+
+<nav><div class="pills" id="pills"></div></nav>
+
+<div class="wrap">
+  <main id="menu"></main>
+
+  <aside id="cartAside">
+    <div class="panel">
+      <button class="close" id="closeCart" aria-label="Close cart">×</button>
+      <h2>Your order</h2>
+      <div id="cartLines"></div>
+      <div id="sum" class="sum"></div>
+
+      <div id="form">
+        <label for="cName">Your name</label>
+        <input id="cName" autocomplete="name" placeholder="Full name">
+        <div class="err" id="eName"></div>
+        <label for="cPhone">Mobile number</label>
+        <input id="cPhone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10-digit mobile number">
+        <div class="err" id="ePhone"></div>
+        <div class="seg" id="seg"><button type="button" data-type="delivery" class="on">Home delivery</button><button type="button" data-type="dine">Dine-in (table)</button></div>
+        <div id="gAddr">
+          <label for="cAddr">Delivery address</label>
+          <textarea id="cAddr" rows="3" autocomplete="street-address" placeholder="House no., street, area, landmark"></textarea>
+          <div class="err" id="eAddr"></div>
+        </div>
+        <div id="gTable" style="display:none">
+          <label for="cTable">Table number</label>
+          <input id="cTable" maxlength="6" autocomplete="off" placeholder="e.g. 5">
+          <div class="err" id="eTable"></div>
+        </div>
+        <label for="cNote">Special instructions (optional)</label>
+        <textarea id="cNote" rows="2" placeholder="Less spicy, no onion, etc."></textarea>
+        <button class="btn place" id="placeBtn">Place order on WhatsApp</button>
+        <div class="note">WhatsApp will open with your order filled in. Press <b>Send</b> there to place it. Your order is only received once you send the message.</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<button class="bar" id="bar"><span id="barL"></span><span id="barR"></span></button>
+<footer>© <span id="yr"></span> <span id="brandFoot"></span></footer>
+
+<div class="ov" id="loading"><div class="box"><div class="spin"></div><h3>Preparing your order…</h3><p>Opening WhatsApp. Please press Send there.</p></div></div>
+
+<div class="ov" id="confirm"><div class="box">
+  <h3>Did you send the message?</h3>
+  <p>Opening WhatsApp doesn't confirm that your order was delivered. Your cart is kept until you tell us it was sent.</p>
+  <button class="btn" id="yesSent">Yes, I sent it</button>
+  <button class="btn ghost" id="openAgain">Open WhatsApp again</button>
+  <button class="btn ghost" id="keepCart">Not yet, keep my cart</button>
+</div></div>
+
+<div class="ov" id="done"><div class="box">
+  <h3>Order message sent</h3>
+  <p>Thank you! The restaurant will confirm your order on WhatsApp shortly.</p>
+  <button class="btn" id="doneBtn">Close</button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ SETTINGS: edit these ============ */
+const CONFIG = {
+  restaurantName: 'My Restaurant',
+  whatsappNumber: '917031508945',  // country code 91 + 10-digit number, digits only
+  deliveryFee: 40,                 // ₹ charged per order
+  freeDeliveryAbove: 500,          // delivery is free when subtotal reaches this (set 0 to disable)
+};
+
+/* ============ MENU: replace with your real dishes ============ */
+const MENU = [
+  {id:'s1',cat:'Starters',name:'Paneer Tikka',desc:'Char-grilled cottage cheese with spices',price:220,veg:true,icon:'🧆'},
+  {id:'s2',cat:'Starters',name:'Chicken 65',desc:'Crispy, spicy South Indian fry',price:240,veg:false,icon:'🍗'},
+  {id:'s3',cat:'Starters',name:'Veg Spring Rolls',desc:'Crunchy rolls with sweet chilli dip',price:160,veg:true,icon:'🥟'},
+  {id:'m1',cat:'Main Course',name:'Butter Chicken',desc:'Creamy tomato gravy, tender chicken',price:320,veg:false,icon:'🍛'},
+  {id:'m2',cat:'Main Course',name:'Paneer Butter Masala',desc:'Rich, buttery, mildly sweet gravy',price:280,veg:true,icon:'🍲'},
+  {id:'m3',cat:'Main Course',name:'Dal Tadka',desc:'Yellow lentils with ghee tempering',price:180,veg:true,icon:'🥘'},
+  {id:'b1',cat:'Rice & Breads',name:'Chicken Biryani',desc:'Fragrant basmati, slow-cooked',price:300,veg:false,icon:'🍚'},
+  {id:'b2',cat:'Rice & Breads',name:'Butter Naan',desc:'Soft tandoor-baked bread',price:50,veg:true,icon:'🫓'},
+  {id:'b3',cat:'Rice & Breads',name:'Jeera Rice',desc:'Basmati tossed with cumin',price:130,veg:true,icon:'🍚'},
+  {id:'d1',cat:'Desserts',name:'Gulab Jamun',desc:'Two warm milk dumplings in syrup',price:90,veg:true,icon:'🍩'},
+  {id:'d2',cat:'Desserts',name:'Brownie with Ice Cream',desc:'Warm chocolate brownie',price:160,veg:true,icon:'🍫'},
+  {id:'k1',cat:'Drinks',name:'Sweet Lassi',desc:'Thick, chilled yogurt drink',price:80,veg:true,icon:'🥛'},
+  {id:'k2',cat:'Drinks',name:'Fresh Lime Soda',desc:'Sweet, salted or mixed',price:70,veg:true,icon:'🍋'},
+];
+
+/* ============ helpers ============ */
+const $ = id => document.getElementById(id);
+const rupee = n => '₹' + n.toLocaleString('en-IN');
+const CATS = [...new Set(MENU.map(m => m.cat))];
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('cart') || '{}'); } catch(e) {}
+// drop ids that no longer exist in the menu
+Object.keys(cart).forEach(id => { if (!MENU.find(m => m.id === id) || !(cart[id] > 0)) delete cart[id]; });
+const save = () => { try { localStorage.setItem('cart', JSON.stringify(cart)); } catch(e) {} };
+
+$('brandName').textContent = CONFIG.restaurantName;
+$('brandFoot').textContent = CONFIG.restaurantName;
+$('yr').textContent = new Date().getFullYear();
+document.title = CONFIG.restaurantName + ' – Order Online';
+
+/* ============ menu rendering ============ */
+function renderMenu(){
+  $('pills').innerHTML = CATS.map((c,i) => `<button class="pill${i?'':' on'}" data-cat="${c}">${c}</button>`).join('');
+  $('menu').innerHTML = CATS.map(c => `
+    <section id="cat-${c.replace(/\W/g,'')}"><h2>${c}</h2><div class="grid">
+    ${MENU.filter(m => m.cat === c).map(m => `
+      <div class="item"><div class="thumb">${m.icon}</div><div class="info">
+        <h3><span class="veg${m.veg?'':' nv'}"></span>${m.name}</h3><p>${m.desc}</p>
+        <div class="row"><span class="price">${rupee(m.price)}</span><span id="ctl-${m.id}"></span></div>
+      </div></div>`).join('')}
+    </div></section>`).join('');
+  MENU.forEach(drawCtl);
+}
+function drawCtl(m){
+  const q = cart[m.id] || 0, el = $('ctl-' + m.id);
+  el.innerHTML = q
+    ? `<span class="step"><button data-act="dec" data-id="${m.id}" aria-label="Remove one">−</button><b>${q}</b><button data-act="inc" data-id="${m.id}" aria-label="Add one">+</button></span>`
+    : `<button class="btn" data-act="inc" data-id="${m.id}">Add</button>`;
+}
+
+let orderType = 'delivery';
+try { if (localStorage.getItem('orderType') === 'dine') orderType = 'dine'; } catch(e) {}
+
+/* ============ cart ============ */
+function totals(){
+  const items = Object.keys(cart).map(id => { const m = MENU.find(x => x.id === id); return {m, q: cart[id], line: m.price * cart[id]}; });
+  const subtotal = items.reduce((s,i) => s + i.line, 0);
+  const free = CONFIG.freeDeliveryAbove > 0 && subtotal >= CONFIG.freeDeliveryAbove;
+  const delivery = items.length && orderType === 'delivery' ? (free ? 0 : CONFIG.deliveryFee) : 0;
+  return {items, subtotal, delivery, total: subtotal + delivery, count: items.reduce((s,i)=>s+i.q,0)};
+}
+function renderCart(){
+  const t = totals();
+  $('cartLines').innerHTML = t.items.length
+    ? t.items.map(i => `<div class="line"><span>${i.m.name} <span class="q">× ${i.q}</span></span><span>${rupee(i.line)}</span></div>`).join('')
+    : '<div class="empty">Your cart is empty. Add dishes from the menu.</div>';
+  $('sum').innerHTML = t.items.length ? `
+    <div class="line"><span>Subtotal</span><span>${rupee(t.subtotal)}</span></div>
+    ${orderType === 'delivery' ? `<div class="line"><span>Delivery</span><span>${t.delivery ? rupee(t.delivery) : 'Free'}</span></div>` : ''}
+    <div class="line tot"><span>Total</span><span>${rupee(t.total)}</span></div>` : '';
+  $('form').style.display = t.items.length ? '' : 'none';
+  $('bar').classList.toggle('show', t.count > 0);
+  $('barL').textContent = `View cart · ${t.count} item${t.count>1?'s':''}`;
+  $('barR').textContent = rupee(t.total);
+  MENU.forEach(drawCtl);
+  save();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b){
+    const id = b.dataset.id;
+    cart[id] = (cart[id] || 0) + (b.dataset.act === 'inc' ? 1 : -1);
+    if (cart[id] <= 0) delete cart[id];
+    renderCart();
+  }
+  const p = e.target.closest('.pill');
+  if (p){
+    document.querySelectorAll('.pill').forEach(x => x.classList.toggle('on', x === p));
+    const s = $('cat-' + p.dataset.cat.replace(/\W/g,''));
+    if (s) window.scrollTo({top: s.getBoundingClientRect().top + scrollY - 70, behavior:'smooth'});
+  }
+});
+$('bar').onclick = () => $('cartAside').classList.add('open');
+$('closeCart').onclick = () => $('cartAside').classList.remove('open');
+$('cartAside').addEventListener('click', e => { if (e.target.id === 'cartAside') $('cartAside').classList.remove('open'); });
+
+/* ============ validation ============ */
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(()=>t.classList.remove('show'), 3500); }
+function validate(){
+  let ok = true;
+  const set = (inp, err, msg) => { $(inp).classList.toggle('bad', !!msg); $(err).textContent = msg || ''; if (msg) ok = false; };
+  const name = $('cName').value.trim();
+  const phone = $('cPhone').value.replace(/[\s-]/g,'').replace(/^(\+91|91|0)(?=\d{10}$)/,'');
+  const addr = $('cAddr').value.trim();
+  set('cName','eName', name.length < 2 ? 'Please enter your name.' : '');
+  set('cPhone','ePhone', !/^[6-9]\d{9}$/.test(phone) ? 'Enter a valid 10-digit Indian mobile number.' : '');
+  const table = $('cTable').value.trim();
+  if (orderType === 'delivery') set('cAddr','eAddr', addr.length < 8 ? 'Please enter your full delivery address.' : '');
+  else set('cTable','eTable', !/^[A-Za-z0-9-]{1,6}$/.test(table) ? 'Please enter your table number.' : '');
+  return ok ? {name, phone, addr, table, note: $('cNote').value.trim()} : null;
+}
+
+/* ============ WhatsApp message ============ */
+function buildMessage(c, t){
+  const when = new Date().toLocaleString('en-IN', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:true});
+  const lines = t.items.map(i => `${i.m.name} × ${i.q} = ${rupee(i.line)} (${rupee(i.m.price)} each)`);
+  return [
+    `NEW ORDER - ${CONFIG.restaurantName.toUpperCase()}`, '',
+    `Order Date: ${when}`, '',
+    'CUSTOMER DETAILS',
+    `Name: ${c.name}`,
+    `Phone: ${c.phone}`,
+    ...(orderType === 'dine' ? ['Order Type: Dine-in', `Table No: ${c.table}`] : ['Order Type: Home Delivery', `Address: ${c.addr}`]), '',
+    'ORDER DETAILS', ...lines, '',
+    `Subtotal: ${rupee(t.subtotal)}`,
+    `Delivery: ${orderType === 'dine' ? '₹0 (Dine-in)' : t.delivery ? rupee(t.delivery) : 'Free (₹0)'}`,
+    `TOTAL: ${rupee(t.total)}`, '',
+    `Special Instructions: ${c.note || 'None'}`, '',
+    'Please confirm this order.'
+  ].join('\n');
+}
+const waUrl = text => `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+const numberReady = () => /^91[6-9]\d{9}$/.test(CONFIG.whatsappNumber);
+
+/* ============ place order ============ */
+let pendingUrl = null, busy = false;
+$('placeBtn').onclick = () => {
+  if (busy) return;
+  const t = totals();
+  if (!t.items.length) return toast('Your cart is empty. Please add at least one dish.');
+  const c = validate();
+  if (!c) return toast('Please fill in the highlighted details.');
+  if (!numberReady()) return toast('WhatsApp number is not set up yet. Please contact the restaurant.');
+
+  busy = true; $('placeBtn').disabled = true; $('loading').classList.add('show');
+  const url = waUrl(buildMessage(c, t));
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  // On desktop, open the tab right away (inside the click) so popup blockers allow it.
+  const win = mobile ? null : window.open('', '_blank');
+  setTimeout(() => {
+    pendingUrl = url;
+    try { sessionStorage.setItem('pendingWA', url); } catch(e) {}
+    $('loading').classList.remove('show');
+    busy = false; $('placeBtn').disabled = false;
+    if (win) { win.location.href = url; }
+    else { window.location.href = url; }
+    // desktop fallback if the tab was blocked
+    if (!mobile && !win) $('confirm').classList.add('show');
+  }, 700);
+};
+
+/* Ask the customer to confirm after they come back from WhatsApp. Cart stays until then. */
+function askIfPending(){
+  let u = pendingUrl; try { u = u || sessionStorage.getItem('pendingWA'); } catch(e) {}
+  if (u && !busy) { pendingUrl = u; $('confirm').classList.add('show'); }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') askIfPending(); });
+window.addEventListener('pageshow', e => { if (e.persisted) askIfPending(); });
+window.addEventListener('focus', () => setTimeout(askIfPending, 400));
+
+function clearPending(){ pendingUrl = null; try { sessionStorage.removeItem('pendingWA'); } catch(e) {} $('confirm').classList.remove('show'); }
+$('yesSent').onclick = () => {
+  clearPending(); cart = {}; renderCart();
+  ['cName','cPhone','cAddr','cTable','cNote'].forEach(id => $(id).value = '');
+  $('cartAside').classList.remove('open');
+  $('done').classList.add('show');
+};
+$('keepCart').onclick = clearPending;
+$('openAgain').onclick = () => { if (pendingUrl) window.open(pendingUrl, '_blank') || (location.href = pendingUrl); };
+$('doneBtn').onclick = () => $('done').classList.remove('show');
+
+/* keep customer details across visits (cart is saved separately) */
+['cName','cPhone','cAddr'].forEach(id => {
+  try { $(id).value = localStorage.getItem(id) || ''; } catch(e) {}
+  $(id).addEventListener('input', () => { try { localStorage.setItem(id, $(id).value); } catch(e) {} $(id).classList.remove('bad'); });
+});
+
+function setType(t){
+  orderType = t;
+  try { localStorage.setItem('orderType', t); } catch(e) {}
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.type === t));
+  $('gAddr').style.display = t === 'delivery' ? '' : 'none';
+  $('gTable').style.display = t === 'dine' ? '' : 'none';
+  renderCart();
+}
+$('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setType(b.dataset.type); });
+$('cTable').addEventListener('input', () => { $('cTable').classList.remove('bad'); $('eTable').textContent = ''; });
+/* QR code support: yoursite.com/?table=5 opens dine-in with table 5 filled in */
+try {
+  const qt = (new URLSearchParams(location.search).get('table') || '').trim();
+  if (/^[A-Za-z0-9-]{1,6}$/.test(qt)) { orderType = 'dine'; $('cTable').value = qt; }
+} catch(e) {}
+renderMenu(); setType(orderType);
+</script>
+</body>
+</html>
